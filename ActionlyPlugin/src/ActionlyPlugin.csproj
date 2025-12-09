@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework Condition="$(OS) == 'Windows_NT'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="$(OS) != 'Windows_NT'">net8.0</TargetFramework>
+    <UseWindowsForms Condition="$(OS) == 'Windows_NT'">true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <RootNamespace>Loupedeck.ActionlyPlugin</RootNamespace>
@@ -31,10 +31,26 @@
 
   <ItemGroup>
     <None Remove="Views\actionly-logo.png" />
+    <!-- Exclude old WPF files from build -->
+    <Compile Remove="Actions\PopUp.xaml.cs" />
+    <Compile Remove="Views\*.xaml.cs" />
+    <Compile Remove="Helpers\WpfPopupHost.cs" />
+    <Compile Remove="Actions\PromptCommand.cs" />
+    <None Include="Actions\PopUp.xaml.cs" />
+    <None Include="Views\*.xaml.cs" />
+    <None Include="Helpers\WpfPopupHost.cs" />
+    <None Include="Actions\PromptCommand.cs" />
+    <None Remove="Actions\PopUp.xaml" />
+    <None Remove="Views\*.xaml" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Google.GenAI" Version="0.6.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <!-- Avalonia packages for cross-platform UI -->
+    <PackageReference Include="Avalonia" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
   </ItemGroup>
 
   <ItemGroup>
@@ -42,12 +58,14 @@
       <HintPath>$(PluginApiDir)PluginApi.dll</HintPath>
     </Reference>
   </ItemGroup>
-
-	<ItemGroup>
-		<PackageReference Include="System.Drawing.Common" Version="8.0.0" />
-	</ItemGroup>
   <ItemGroup>
     <Folder Include="Helpers\Models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Copy logo for Avalonia views -->
+    <None Include="AvaloniaViews\actionly-logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Views\actionly-logo.png">

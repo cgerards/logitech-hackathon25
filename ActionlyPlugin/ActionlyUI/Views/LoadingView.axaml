@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="150"
+             x:Class="ActionlyUI.Views.LoadingView"
+             Width="400" Height="150">
+
+    <Border CornerRadius="6" Padding="8">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="AGENT RUNNING"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="22"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Please wait while the operation completes."
+                       Foreground="#FFD0D0D0"
+                       FontSize="16"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,0"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Spinner using Border as Ellipse -->
+            <Border Width="50"
+                    Height="50"
+                    Margin="0,16,0,0"
+                    BorderBrush="#FF2A8BF2"
+                    BorderThickness="4"
+                    CornerRadius="25">
+                <Border.Styles>
+                    <Style Selector="Border">
+                        <Style.Animations>
+                            <Animation Duration="0:0:1" IterationCount="Infinite">
+                                <KeyFrame Cue="0%">
+                                    <Setter Property="RotateTransform.Angle" Value="0"/>
+                                </KeyFrame>
+                                <KeyFrame Cue="100%">
+                                    <Setter Property="RotateTransform.Angle" Value="360"/>
+                                </KeyFrame>
+                            </Animation>
+                        </Style.Animations>
+                    </Style>
+                </Border.Styles>
+                <Border.RenderTransform>
+                    <RotateTransform/>
+                </Border.RenderTransform>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

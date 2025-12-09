@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="330" d:DesignHeight="450"
+             x:Class="ActionlyUI.Views.ConfirmView"
+             Width="330" Height="450">
+
+    <Border Background="Transparent"
+            BorderBrush="#FF404040"
+            BorderThickness="0"
+            CornerRadius="6"
+            Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <TextBlock Grid.Row="0"
+                       Text="CONFIRM ACTION"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,16"/>
+
+            <!-- Explanation -->
+            <TextBlock Grid.Row="1"
+                       x:Name="ExplanationText"
+                       Foreground="#FFD0D0D0"
+                       TextWrapping="Wrap"
+                       LineHeight="20"
+                       Margin="0,0,0,12"/>
+
+            <!-- Combinations List -->
+            <ListBox Grid.Row="2"
+                     x:Name="CombinationsList"
+                     Background="#FF0D0D0D"
+                     BorderBrush="#FF2A2A2A"
+                     BorderThickness="1"
+                     Padding="6"
+                     Margin="0,0,0,16">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="#FFE8E8E8"/>
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="Margin" Value="2"/>
+                        <Setter Property="FontSize" Value="13"/>
+                    </Style>
+                    <Style Selector="ListBoxItem:pointerover">
+                        <Setter Property="Background" Value="#FF1A1A1A"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                    <Style Selector="ListBoxItem:selected">
+                        <Setter Property="Background" Value="#FF0078D4"/>
+                        <Setter Property="Foreground" Value="White"/>
+                    </Style>
+                </ListBox.Styles>
+            </ListBox>
+
+            <!-- Action Buttons -->
+            <StackPanel Grid.Row="3"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center">
+                <Button x:Name="CancelButton"
+                        Content="Cancel"
+                        Width="130"
+                        Margin="0,0,8,0"
+                        Background="#FF2D2D2D"
+                        Foreground="White"
+                        BorderBrush="#FF404040"
+                        BorderThickness="1"
+                        Padding="12,8"
+                        FontSize="13"
+                        Click="Cancel_Click"/>
+                <Button x:Name="ConfirmButton"
+                        Content="Execute"
+                        Width="130"
+                        Background="#FF0078D4"
+                        Foreground="White"
+                        BorderBrush="#FF0078D4"
+                        BorderThickness="1"
+                        Padding="12,8"
+                        FontSize="13"
+                        Click="Confirm_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
