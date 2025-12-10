@@ -128,7 +128,7 @@
                               ]
                         });
                     }
-                    catch (Exception ex)
+                    catch (Exception _)
                     {
                         // Assuming PluginLog is available
                         // PluginLog.Error("Could not read screenshot image, proceeding without image. " + ex.Message);
@@ -152,7 +152,6 @@
 
                     AIResponse aiResponse = JsonSerializer.Deserialize<AIResponse>(responseString);
 
-                    // PluginLog.Info("Explanation: " + aiResponse.Explanation);
 
                     return aiResponse;
                 }

@@ -7,43 +7,37 @@
     internal class AIResponseStore
     {
         public static AIResponseStore Instance { get; } = new AIResponseStore();
-        private readonly object _sync = new object();
-        private AIResponse? _value;
+        private readonly Object _sync = new Object();
+        private AIResponse _value;
 
-        public event EventHandler<AIResponse>? ResponseSet;
+        public event EventHandler<AIResponse> ResponseSet;
 
         private AIResponseStore() { }
 
         // Setzt die AIResponse; überschreibt vorhandene Werte
         public void Set(AIResponse response)
         {
-            //PluginLog.Info("SET IN STORE");
-            //if (response is null)
-            //    return;
-
             lock (this._sync)
             {
                 this._value = response;
             }
 
-            try
+            if (response != null)
             {
-                this.ResponseSet?.Invoke(this, response);
-            }
-            catch (Exception ex)
-            {
-                PluginLog.Error(ex, "Error in AIResponseStore.ResponseSet handler");
+                this.RaiseResponseSet(response);
             }
         }
 
-        public AIResponse? Get()
+        public AIResponse Get()
         {
             lock (this._sync)
+            {
                 return this._value;
+            }
         }
 
         // Liefert die AIResponse und löscht sie atomar (consuming get)
-        public bool TryGetAndClear(out AIResponse? response)
+        public bool TryGetAndClear(out AIResponse response)
         {
             lock (this._sync)
             {
@@ -57,6 +51,18 @@
         public bool HasValue
         {
             get { lock (this._sync) return this._value != null; }
+        }
+
+        private void RaiseResponseSet(AIResponse response)
+        {
+            try
+            {
+                this.ResponseSet?.Invoke(this, response);
+            }
+            catch (Exception ex)
+            {
+                PluginLog.Error(ex, "Error in AIResponseStore.ResponseSet handler");
+            }
         }
     }
 }

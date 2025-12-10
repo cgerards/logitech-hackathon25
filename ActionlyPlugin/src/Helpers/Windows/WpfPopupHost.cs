@@ -1,4 +1,4 @@
-namespace Loupedeck.ActionlyPlugin
+namespace Loupedeck.ActionlyPlugin.Helpers.Windows
 {
     using System;
     using System.Threading;

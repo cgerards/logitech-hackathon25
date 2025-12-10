@@ -1,9 +1,8 @@
-namespace Loupedeck.ActionlyPlugin.Views
+namespace Loupedeck.ActionlyPlugin.Platforms.Windows.Views
 {
     using System;
     using System.Windows.Controls;
     using System.Windows.Input;
-    using System.Windows.Threading;
     using System.Windows;
     using System.IO;
 
@@ -18,7 +17,7 @@ namespace Loupedeck.ActionlyPlugin.Views
 
         public SettingsView(string PluginPath)
         {
-            InitializeComponent();
+            this.InitializeComponent();
             this.PluginPath = PluginPath;
             LoadSettings();
 

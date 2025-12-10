@@ -1,4 +1,4 @@
-﻿namespace Loupedeck.ActionlyPlugin.Views
+﻿namespace Loupedeck.ActionlyPlugin.Platforms.Windows.Views
 {
     using System;
     using System.Windows.Controls;

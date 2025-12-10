@@ -1,4 +1,4 @@
-<UserControl x:Class="Loupedeck.ActionlyPlugin.Views.LoadingView"
+<UserControl x:Class="Loupedeck.ActionlyPlugin.Platforms.Windows.Views.LoadingView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Width="400" Height="150">
