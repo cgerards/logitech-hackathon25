@@ -3,7 +3,6 @@ namespace Loupedeck.ActionlyPlugin.Views
     using System;
     using System.Windows;
     using System.Windows.Controls;
-    using System.Windows.Input;
 
     using Loupedeck.ActionlyPlugin.Helpers;
     using Loupedeck.ActionlyPlugin.Helpers.Models;
@@ -12,14 +11,17 @@ namespace Loupedeck.ActionlyPlugin.Views
     {
 
         public AIResponse Response { get; set; }
+        public bool HasResponse { get; set; }
         public event EventHandler CloseRequested;
 
 
         public ConfirmView(AIResponse response)
         {
             InitializeComponent();
-            Response = response;
-            DataContext = this;
+            this.Response = response;
+            this.HasResponse = response.Combinations != null && response.Combinations.Length > 0;
+            PluginLog.Info("Has Response: " + HasResponse);
+            this.DataContext = this;
             PluginLog.Info("ConfirmView initialized with response." + response.Explanation);
         }
 
@@ -50,6 +52,11 @@ namespace Loupedeck.ActionlyPlugin.Views
                 win.DialogResult = false;
                 win.Close();
             }
+        }
+
+        private void ListBox_SelectionChanged(Object sender, SelectionChangedEventArgs e)
+        {
+
         }
     }
 }

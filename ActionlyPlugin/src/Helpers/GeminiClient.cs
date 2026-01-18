@@ -163,7 +163,8 @@
                     throw ex;
                 }
             }
-            return null;
+            return JsonSerializer.Deserialize<AIResponse>("{\r\n  \"Explanation\": \"To achieve your goal, first, we will open Google Chrome using its taskbar shortcut. Then, we will open a new tab, type your search query, and finally add the resulting page to your favorites.\",\r\n  \"Combinations\": []\r\n}\r\n");
+            ;
         }
 
 
